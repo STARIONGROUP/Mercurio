@@ -28,10 +28,9 @@
         <GenerateSBOM>true</GenerateSBOM>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <PackageReleaseNotes>
-            [Update] Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions to version 10.0.15.
-            [Update] Microsoft.Extensions.Hosting to version 10.0.15.
-            [Update] Microsoft.Sbom.Targets to version 4.1.13.
-            [Update] Mercurio to version 2.1.1.
+            [Update] Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions to version 10.0.16.
+            [Update] Microsoft.Extensions.Hosting to version 10.0.16.
+            [Update] Mercurio to version 2.1.2.
         </PackageReleaseNotes>
     </PropertyGroup>
 
