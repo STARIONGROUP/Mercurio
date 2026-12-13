@@ -242,8 +242,11 @@ namespace Mercurio.Messaging
                         cancellationToken.Register(() =>
                         {
                             this.callbacks.TryRemove(correlationId, out _);
-                            taskCompletionSource.SetCanceled();
-                            observer.OnError(new TimeoutException("Operation canceled"));
+
+                            if (taskCompletionSource.TrySetCanceled(cancellationToken))
+                            {
+                                observer.OnError(new TimeoutException("Operation canceled"));
+                            }
                         });
 
                     var response = await taskCompletionSource.Task;

@@ -155,13 +155,13 @@ namespace Mercurio.Tests.Extensions
             {
                 Assert.That(serviceProvider.GetKeyedService<IMessageSerializerService>(SupportedSerializationFormat.Unspecified), Is.InstanceOf<MessagePackSerializer>());
                 Assert.That(deserializers, Has.Count.EqualTo(3));
-                Assert.That(() => serviceProvider.GetKeyedService<MessagePackSerializer>(SupportedSerializationFormat.MessagePackFormat), Is.Not.Null, "MessagePackSerializer should be registered and resolved successfully.");
-                Assert.That(() => serviceProvider.GetKeyedService<NewtonSoftSerializer>(SupportedSerializationFormat.JsonFormat), Is.Not.Null, "NewtonSoftSerializer should be registered and resolved successfully.");
-                Assert.That(() => serviceProvider.GetRequiredService<ISerializationProviderService>(), Is.Not.Null, "ISerializationProviderService should be registered and resolved successfully.");
-                Assert.That(() => serviceProvider.GetRequiredService<ISerializationProviderService>().ResolveDeserializer(SupportedSerializationFormat.JsonFormat), Is.InstanceOf<NewtonSoftSerializer>());
-                Assert.That(() => serviceProvider.GetRequiredService<ISerializationProviderService>().ResolveDeserializer("application/json"), Is.InstanceOf<NewtonSoftSerializer>());
-                Assert.That(() => serviceProvider.GetRequiredService<ISerializationProviderService>().ResolveSerializer(), Is.InstanceOf<MessagePackSerializer>());
-                Assert.That(() => serviceProvider.GetRequiredService<ISerializationProviderService>().ResolveDeserializer(), Is.InstanceOf<MessagePackSerializer>());
+                Assert.That(serviceProvider.GetKeyedService<MessagePackSerializer>(SupportedSerializationFormat.MessagePackFormat), Is.Not.Null, "MessagePackSerializer should be registered and resolved successfully.");
+                Assert.That(serviceProvider.GetKeyedService<NewtonSoftSerializer>(SupportedSerializationFormat.JsonFormat), Is.Not.Null, "NewtonSoftSerializer should be registered and resolved successfully.");
+                Assert.That(serviceProvider.GetRequiredService<ISerializationProviderService>(), Is.Not.Null, "ISerializationProviderService should be registered and resolved successfully.");
+                Assert.That(serviceProvider.GetRequiredService<ISerializationProviderService>().ResolveDeserializer(SupportedSerializationFormat.JsonFormat), Is.InstanceOf<NewtonSoftSerializer>());
+                Assert.That(serviceProvider.GetRequiredService<ISerializationProviderService>().ResolveDeserializer("application/json"), Is.InstanceOf<NewtonSoftSerializer>());
+                Assert.That(serviceProvider.GetRequiredService<ISerializationProviderService>().ResolveSerializer(), Is.InstanceOf<MessagePackSerializer>());
+                Assert.That(serviceProvider.GetRequiredService<ISerializationProviderService>().ResolveDeserializer(), Is.InstanceOf<MessagePackSerializer>());
             };
         }
 
