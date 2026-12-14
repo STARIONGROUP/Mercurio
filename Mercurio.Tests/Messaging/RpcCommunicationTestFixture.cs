@@ -157,6 +157,26 @@ namespace Mercurio.Tests.Messaging
             }
         }
 
+        [Test]
+        public async Task VerifyPendingRequestIsCanceledAsync()
+        {
+            using var cancellationTokenSource = new CancellationTokenSource();
+            var clientRequestObservable = await this.rpcClientService.SendRequestAsync(SecondConnectionName, "rpc_request_without_server", 41, cancellationToken: cancellationTokenSource.Token);
+            var receivedError = new TaskCompletionSource<Exception>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            using var subscription = clientRequestObservable.Subscribe(
+                _ => receivedError.TrySetException(new InvalidOperationException("No response should be received")),
+                exception => receivedError.TrySetResult(exception));
+
+            await Task.Delay(200);
+            Assert.That(receivedError.Task.IsCompleted, Is.False);
+
+            Assert.That(() => cancellationTokenSource.Cancel(), Throws.Nothing);
+
+            var error = await receivedError.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.That(error, Is.InstanceOf<TimeoutException>().Or.InstanceOf<OperationCanceledException>());
+        }
+
         private static Task<string> OnReceiveAsync(int arg)
         {
             return Task.FromResult(arg.ToString(CultureInfo.InvariantCulture));
