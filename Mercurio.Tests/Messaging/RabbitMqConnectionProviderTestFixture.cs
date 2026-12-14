@@ -97,8 +97,12 @@ namespace Mercurio.Tests.Messaging
             }
 
             await using var newLease = await this.service.LeaseChannelAsync(ConnectionName);
-            Assert.That(oldLeaseChannel, Is.SameAs(newLease.Channel));
-            Assert.That(newLease.Channel.IsOpen, Is.True);
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(oldLeaseChannel, Is.SameAs(newLease.Channel));
+                Assert.That(newLease.Channel.IsOpen, Is.True);
+            }
         }
 
         [Test]
