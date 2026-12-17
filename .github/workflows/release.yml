@@ -126,12 +126,12 @@ jobs:
         run: dotnet pack -c Release -o ReleaseBuilds Mercurio.sln
 
       # A CycloneDX SBOM of the packed projects only: a solution filter lists the projects with a PackageId, so the
-      # test projects and their packages are left out
+      # test projects (no PackageId) and their packages are left out
       - name: Generate SBOM
         run: |
           set -euo pipefail
           dotnet tool install --global CycloneDX --version 6.3.2
-          git ls-files '*.csproj' | xargs grep -l '<PackageId>' | xargs grep -L '<IsPackable>false</IsPackable>' | sort \
+          git ls-files '*.csproj' | xargs grep -l '<PackageId>' | sort \
             | jq -R . | jq -s '{solution: {path: "Mercurio.sln", projects: .}}' > Mercurio.packages.slnf
           jq -r '.solution.projects[]' Mercurio.packages.slnf
           dotnet-CycloneDX Mercurio.packages.slnf \
