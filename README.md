@@ -169,4 +169,14 @@ As part of our commitment to security and transparency, this project includes a 
 - **Security Assurance**: By providing an SBOM, we enable users to more easily track vulnerabilities associated with the included components.
 - **Compliance**: SBOMs help ensure compliance with licensing requirements and make it easier to audit the project's dependencies.
 
-You can find the SBOM in the NuGet package itself, which is automatically generated and embedded during the build process.
+You can find the SBOM in the NuGet package itself (`_manifest/spdx_2.2/manifest.spdx.json`, SPDX), which is automatically generated and embedded during the build process.
+
+Starting with the release after 2.1.3, each [GitHub release](https://github.com/STARIONGROUP/Mercurio/releases) also has a CycloneDX SBOM of both packages (`Mercurio.<version>.cdx.json`), the packages themselves, and a signed attestation binding every `.nupkg` to that SBOM. Verify a package with the [GitHub CLI](https://cli.github.com/):
+
+```
+gh attestation verify Mercurio.x.y.z.nupkg --repo STARIONGROUP/Mercurio --predicate-type https://cyclonedx.org/bom
+```
+
+nuget.org adds its own repository signature to every package it receives, which changes the file, so verify the `.nupkg` attached to the GitHub release; the integrity of a package downloaded from nuget.org is covered by that NuGet signature.
+
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
