@@ -123,7 +123,7 @@ jobs:
           cat RELEASE_NOTES.md
 
       - name: Pack
-        run: dotnet pack -c Release -o ReleaseBuilds Mercurio.sln
+        run: dotnet pack -c Release -o ReleaseBuilds Mercurio.sln /p:ContinuousIntegrationBuild=true
 
       # A CycloneDX SBOM of the packed projects only: a solution filter lists the projects with a PackageId, so the
       # test projects (no PackageId) and their packages are left out
@@ -160,6 +160,8 @@ jobs:
         with:
           user: ${{ secrets.NUGET_USER }}
 
+      # ReleaseBuilds/*.nupkg matches the packages only; dotnet nuget push sends the .snupkg next to each .nupkg to
+      # the nuget.org symbol server
       - name: Push to NuGet
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
@@ -184,4 +186,5 @@ jobs:
           body_path: RELEASE_NOTES.md
           files: |
             ReleaseBuilds/*.nupkg
+            ReleaseBuilds/*.snupkg
             ReleaseBuilds/*.cdx.json

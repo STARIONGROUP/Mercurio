@@ -1,5 +1,26 @@
 <Project>
 
+  <PropertyGroup>
+    <Company>Starion Group S.A.</Company>
+    <Copyright>Copyright 2025-2026 Starion Group S.A.</Copyright>
+    <PackageProjectUrl>https://github.com/STARIONGROUP/Mercurio</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/STARIONGROUP/Mercurio.git</RepositoryUrl>
+    <RepositoryType>Git</RepositoryType>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
+    <LangVersion>12.0</LangVersion>
+    <Authors>Sam Gerené; Nathanael Smiechowski; Alexander Van Delft; Antoine Théate</Authors>
+  </PropertyGroup>
+
+  <!-- The packed projects only. This file is imported before the project's own properties, so IsPackable, which the
+       test projects set, is not known yet: the test projects are recognised by their name instead. Source Link is
+       part of the .NET SDK; EmbedUntrackedSources puts the files generated during the build, which are not in git,
+       in the PDB. -->
+  <PropertyGroup Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
   <!-- NuGetAudit: dotnet restore checks every package, transitive included, against the GitHub Advisory Database
        and fails on high (NU1903) and critical (NU1904) vulnerabilities, locally and in CI. Fix one by overriding the
        transitive package (its version in Directory.Packages.props, a PackageReference in the project that brings
