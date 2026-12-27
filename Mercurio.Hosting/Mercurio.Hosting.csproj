@@ -1,32 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>disable</Nullable>
-        <TargetFrameworks>net10.0;net9.0;net8.0;netstandard2.1</TargetFrameworks>
-        <Version>2.1.4</Version>
-        <LangVersion>12.0</LangVersion>
-        <Company>Starion Group S.A.</Company>
-        <Copyright>Copyright © Starion Group S.A.</Copyright>
-        <PackageId>Mercurio.Hosting</PackageId>
-        <AssemblyTitle>Mercurio.Hosting</AssemblyTitle>
         <Title>Mercurio.Hosting</Title>
         <Description>A Mercurio extension for microservice's hosting</Description>
-        <RequireLicenseAcceptance>true</RequireLicenseAcceptance>
-        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-        <IncludeSource>true</IncludeSource>
-        <IncludeSymbols>true</IncludeSymbols>
-        <PackageProjectUrl>https://github.com/STARIONGROUP/Mercurio</PackageProjectUrl>
-        <RepositoryUrl>https://github.com/STARIONGROUP/Mercurio.git</RepositoryUrl>
-        <RepositoryType>Git</RepositoryType>
-        <NeutralLanguage>en-US</NeutralLanguage>
-        <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
-        <Authors>Sam Gerené; Nathanael Smiechowski; Alexander Van Delft; Antoine Théate</Authors>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
-        <PackageTags>RabbitMQ</PackageTags>
+        <PackageId>Mercurio.Hosting</PackageId>
+        <AssemblyTitle>Mercurio.Hosting</AssemblyTitle>
+        <Version>2.1.4</Version>
+        <TargetFrameworks>net10.0;net9.0;net8.0;netstandard2.1</TargetFrameworks>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
         <PackageIcon>mercurio-logo-nugget.png</PackageIcon>
-        <GenerateSBOM>true</GenerateSBOM>
-        <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <PackageReleaseNotes>
             [Add] the GitHub release has a CycloneDX SBOM of both packages and a signed attestation binding each package to it; releases are immutable
             [Update] Mercurio to version 2.1.4.
@@ -35,7 +18,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <None Include="..\README.md" Pack="true" PackagePath="\"/>
         <None Include="..\mercurio-logo-strapline.png" Pack="true" PackagePath=""/>
         <None Include="..\mercurio-logo-nugget.png" Pack="true" PackagePath=""/>
     </ItemGroup>
@@ -47,7 +29,6 @@
     <ItemGroup>
       <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions" />
       <PackageReference Include="Microsoft.Extensions.Hosting" />
-      <PackageReference Include="Microsoft.Sbom.Targets" PrivateAssets="all" />
     </ItemGroup>
 
 </Project>
