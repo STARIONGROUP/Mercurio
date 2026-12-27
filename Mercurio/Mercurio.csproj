@@ -5,14 +5,14 @@
         <Description>A library to make RabbitMQ integration in .NET microservices seamless</Description>
         <PackageId>Mercurio</PackageId>
         <AssemblyTitle>Mercurio</AssemblyTitle>
-        <Version>2.1.4</Version>
+        <Version>2.1.5</Version>
         <TargetFrameworks>net10.0;net9.0;net8.0;netstandard2.1</TargetFrameworks>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>disable</Nullable>
         <PackageIcon>mercurio-logo-nugget.png</PackageIcon>
         <PackageReleaseNotes>
-            [Add] the GitHub release has a CycloneDX SBOM of both packages and a signed attestation binding each package to it; releases are immutable
-            [Update] README: how to verify a package against the SBOM; no code changes
+            [Add] symbol packages (.snupkg) with Source Link on nuget.org; NOTICE file in the package
+            [Update] RabbitMQ.Client to version 7.3.1.
         </PackageReleaseNotes>
     </PropertyGroup>
 
